@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💪 100 Day Pushup Challenge!</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFF9F0; --orange: #FF6B35; --sun: #FFD93D;
+  --green: #6BCB77; --blue: #4D96FF; --pink: #FF6FD8; --purple: #845EC2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif; background: var(--bg);
+  min-height: 100vh; padding: 20px 16px 40px;
+  background-image: radial-gradient(circle at 10% 15%, #FFD93D1a 0%, transparent 40%),
+                    radial-gradient(circle at 90% 85%, #FF6FD81a 0%, transparent 40%);
+}
+.app-title {
+  font-family: 'Boogaloo', cursive; font-size: clamp(2rem,7vw,3.4rem);
+  color: var(--orange); text-shadow: 3px 3px 0 #FFD93D, 5px 5px 0 #FF6B3540;
+  line-height: 1.1; text-align: center;
+}
+.app-sub { font-size: 1rem; color: #999; font-weight: 700; margin-top: 4px; text-align: center; }
+.tab-bar { display: flex; justify-content: center; gap: 10px; margin: 16px 0 6px; flex-wrap: wrap; }
+.tab-btn {
+  font-family: 'Boogaloo', cursive; font-size: 1.1rem; padding: 8px 20px;
+  border-radius: 50px; border: 2.5px solid #ddd; background: white; color: #aaa;
+  cursor: pointer; transition: all 0.2s;
+}
+.tab-btn:hover { border-color: var(--orange); color: var(--orange); }
+.tab-btn.active { background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 4px 12px #FF6B3540; }
+.sync-bar { text-align: center; font-size: 0.78rem; color: #ccc; margin-bottom: 16px; min-height: 18px; }
+.screen { display: none; }
+.screen.visible { display: block; }
+
+/* Overview */
+.ov-hint { font-family: ‘Boogaloo’, cursive; font-size: 1.2rem; color: #ccc; text-align: center; margin-bottom: 14px; }
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 14px; max-width: 1000px; margin: 0 auto; }
+.kid-card {
+background: white; border-radius: 20px; padding: 16px 18px;
+box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer;
+transition: transform 0.18s, box-shadow 0.18s;
+border: 3px solid transparent; position: relative; overflow: hidden;
+}
+.kid-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.13); }
+.kid-card .color-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; border-radius: 20px 20px 0 0; }
+.kid-card.unset { border: 2.5px dashed #ddd !important; background: #fafafa; box-shadow: none !important; }
+.kid-card.unset:hover { border-color: var(–orange) !important; }
+.unset-lbl { font-family: ‘Boogaloo’, cursive; font-size: 1.1rem; color: #ccc; text-align: center; padding: 10px 0; }
+.card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.avatar-sm { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+.kid-info { flex: 1; min-width: 0; }
+.kid-name-lbl { font-family: ‘Boogaloo’, cursive; font-size: 1.2rem; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kid-sub-lbl { font-size: 0.8rem; color: #aaa; font-weight: 700; }
+.rank-badge { font-family: ‘Boogaloo’, cursive; font-size: 1.5rem; color: #ddd; }
+.rank-badge.gold { color: #FFD700; } .rank-badge.silver { color: #C0C0C0; } .rank-badge.bronze { color: #CD7F32; }
+.minibar-wrap { background: #f0ebe3; border-radius: 50px; height: 11px; overflow: hidden; margin-bottom: 9px; }
+.minibar-fill { height: 100%; border-radius: 50px; transition: width 0.5s; }
+.card-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip { font-family: ‘Boogaloo’, cursive; font-size: 0.86rem; background: #f8f4ef; border-radius: 50px; padding: 3px 10px; color: #888; }
+.mini-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.dot { width: 7px; height: 7px; border-radius: 2px; background: #eee; }
+
+/* Tracker */
+.tr-header { display: flex; align-items: center; gap: 12px; max-width: 740px; margin: 0 auto 16px; flex-wrap: wrap; }
+.back-btn {
+font-family: ‘Boogaloo’, cursive; font-size: 1.1rem; background: white;
+border: 2.5px solid #e0d8d0; border-radius: 50px; padding: 7px 18px;
+cursor: pointer; color: #888; transition: all 0.2s; white-space: nowrap;
+}
+.back-btn:hover { border-color: var(–orange); color: var(–orange); }
+.name-wrap { display: flex; align-items: center; gap: 10px; flex: 1; }
+.avatar-lg {
+width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+justify-content: center; font-size: 1.4rem; flex-shrink: 0; cursor: pointer;
+transition: transform 0.15s;
+}
+.avatar-lg:hover { transform: scale(1.15); }
+.name-input {
+font-family: ‘Boogaloo’, cursive; font-size: 1.4rem;
+border: 3px dashed var(–purple); border-radius: 12px; padding: 4px 14px;
+background: white; color: var(–purple); outline: none;
+flex: 1; min-width: 100px; max-width: 210px; transition: border-color 0.2s;
+}
+.name-input:focus { border-color: var(–pink); }
+.stats-bar { display: flex; justify-content: center; gap: 12px; margin: 0 auto 14px; flex-wrap: wrap; max-width: 740px; }
+.pill {
+background: white; border-radius: 50px; padding: 8px 18px;
+font-family: ‘Boogaloo’, cursive; font-size: 1.05rem;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 6px; border: 2px solid transparent;
+}
+.pill.days { border-color: var(–blue); color: var(–blue); }
+.pill.push { border-color: var(–orange); color: var(–orange); }
+.pill.str  { border-color: var(–green); color: var(–green); }
+.prog-wrap { max-width: 740px; margin: 0 auto 16px; background: #e9e2d8; border-radius: 50px; height: 20px; overflow: hidden; box-shadow: inset 0 3px 6px rgba(0,0,0,0.1); }
+.prog-fill { height: 100%; border-radius: 50px; transition: width 0.5s cubic-bezier(.68,-0.55,.27,1.55); position: relative; }
+.prog-fill::after { content: ‘’; position: absolute; right: 0; top: 0; bottom: 0; width: 16px; background: rgba(255,255,255,0.4); border-radius: 0 50px 50px 0; }
+.banner {
+display: none; text-align: center;
+background: linear-gradient(135deg, var(–sun), var(–orange));
+border-radius: 20px; padding: 14px 20px; margin: 0 auto 16px; max-width: 740px;
+box-shadow: 0 8px 24px rgba(255,107,53,0.3);
+}
+.banner.show { display: block; animation: slidein 0.4s ease; }
+@keyframes slidein { from{opacity:0;transform:translateY(-14px) scale(0.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+.banner-text { font-family: ‘Boogaloo’, cursive; font-size: clamp(1.2rem,4vw,1.7rem); color: white; }
+.day-grid { display: grid; grid-template-columns: repeat(10,1fr); gap: 6px; max-width: 740px; margin: 0 auto 22px; }
+.day-btn {
+aspect-ratio: 1; border-radius: 12px; border: 3px solid #e5ddd4; background: white;
+cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+font-family: ‘Boogaloo’, cursive; font-size: clamp(0.55rem,1.7vw,0.82rem);
+color: #bbb; user-select: none; -webkit-tap-highlight-color: transparent;
+box-shadow: 0 2px 0 #e0d8cf; transition: transform 0.15s, box-shadow 0.15s;
+}
+.day-btn:hover { transform: scale(1.1) rotate(-2deg); box-shadow: 0 6px 14px rgba(0,0,0,0.13); position: relative; z-index: 2; }
+.day-btn.done { color: white; box-shadow: 0 3px 0 #00000020; }
+.day-btn.done .dnum { color: white; }
+.day-btn.done .demoji { filter: none; }
+.dnum { font-size: 0.9em; line-height: 1; }
+.demoji { font-size: 1.2em; line-height: 1; filter: grayscale(1) opacity(0.3); }
+@keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.35) rotate(8deg)} 70%{transform:scale(0.9) rotate(-4deg)} 100%{transform:scale(1) rotate(0)} }
+.day-btn.popping { animation: pop 0.4s ease; }
+.reset-btn { display: block; margin: 0 auto; background: none; border: 2px dashed #ccc; color: #bbb; border-radius: 50px; padding: 8px 22px; font-family: ‘Nunito’,sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+.reset-btn:hover { border-color: #ff6b35; color: #ff6b35; }
+.ep-wrap { position: fixed; background: white; border-radius: 16px; padding: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.18); z-index: 1000; display: flex; flex-wrap: wrap; gap: 6px; width: 222px; }
+.ep-btn { font-size: 1.5rem; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.1s; border: none; background: none; }
+.ep-btn:hover { background: #f0ebe3; }
+.star { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: floatup 1s ease forwards; }
+@keyframes floatup { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-80px) scale(1.6)} }
+</style>
+
+</head>
+<body>
+
+<div class="app-title">💪 100 Day Pushup Challenge!</div>
+<div class="app-sub">5 pushups every day — 9 heroes, 1 team!</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" id="tabOverview" onclick="goOverview()">🏆 All Heroes</button>
+  <button class="tab-btn" id="tabTracker" style="display:none">← Back</button>
+</div>
+<div class="sync-bar" id="syncBar"></div>
+
+<!-- OVERVIEW -->
+
+<div class="screen visible" id="screenOverview">
+  <div class="ov-hint">👇 Tap any hero card to update their tracker</div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<!-- TRACKER -->
+
+<div class="screen" id="screenTracker">
+  <div class="tr-header">
+    <button class="back-btn" onclick="goOverview()">← All Heroes</button>
+    <div class="name-wrap">
+      <div class="avatar-lg" id="trAvatar" onclick="toggleEmojiPicker(event)">🦁</div>
+      <input class="name-input" id="trName" maxlength="16" placeholder="Enter name…" oninput="onNameInput(this.value)" />
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="pill days">🗓️ <span id="stDays">0</span>/100 days</div>
+    <div class="pill push">🔥 <span id="stPush">0</span> pushups!</div>
+    <div class="pill str">⚡ <span id="stStr">0</span> streak</div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="banner" id="banner"><div class="banner-text" id="bannerText"></div></div>
+  <div class="day-grid" id="dayGrid"></div>
+  <button class="reset-btn" onclick="doReset()">↺ Reset this tracker</button>
+</div>
+
+<div class="ep-wrap" id="epWrap" style="display:none" onclick="event.stopPropagation()"></div>
+
+<script>
+const N = 9;
+const COLORS  = ['#FF6B35','#4D96FF','#6BCB77','#FF6FD8','#FFD93D','#845EC2','#00C9A7','#FF9671','#C34B4B'];
+const AVATARS = ['🦁','🐯','🦊','🐻','🐼','🐸','🦄','🐙','🦋'];
+const GEMOJIS = ['⭐','🌟','💥','🏆','🎯','🎉','🌈','🦁','🚀','👊','🔥','💪','✨','🎈','🥇','🦸','🌞','🏅','👑','🎊'];
+const MILESTONES = {10:"10 days! On fire! 🔥",25:"25 days! Quarter way! 🌟",50:"HALFWAY! INCREDIBLE! 🏆",75:"75 days! Almost there! 🦸",100:"100 DAYS!! YOU DID IT!! 🎊👑"};
+const AVLIST = ['🦁','🐯','🦊','🐻','🐼','🐸','🦄','🐙','🦋','🦅','🐬','🦈','🐲','🦖','🐺','🦓','🐘','🦒','🐋','🦝'];
+const KEY = 'pushup100_kids';
+
+let kids = [];
+let activeIdx = 0;
+let bannerTimer = null;
+let nameDebounce = null;
+
+// ── Storage: localStorage only, works on any device ───────
+function loadData() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === N) return parsed;
+    }
+  } catch(e) {}
+  return Array.from({length: N}, (_, i) => ({
+    name: '', avatar: AVATARS[i], color: COLORS[i], days: new Array(100).fill(false)
+  }));
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(kids));
+    setSyncLabel('✅ Saved');
+    setTimeout(() => setSyncLabel(''), 1500);
+  } catch(e) {
+    setSyncLabel('⚠️ Could not save — storage may be full');
+  }
+}
+
+function setSyncLabel(msg) {
+  document.getElementById('syncBar').textContent = msg;
+}
+
+// ── Boot ──────────────────────────────────────────────────
+kids = loadData();
+buildEmojiPicker();
+renderOverview();
+
+// ── Screen switching ──────────────────────────────────────
+function goOverview() {
+  document.getElementById('screenTracker').classList.remove('visible');
+  document.getElementById('screenOverview').classList.add('visible');
+  document.getElementById('tabOverview').classList.add('active');
+  document.getElementById('tabTracker').classList.remove('active');
+  document.getElementById('tabTracker').style.display = 'none';
+  renderOverview();
+}
+
+function goTracker(idx) {
+  activeIdx = idx;
+  document.getElementById('screenOverview').classList.remove('visible');
+  document.getElementById('screenTracker').classList.add('visible');
+  document.getElementById('tabOverview').classList.remove('active');
+  document.getElementById('tabTracker').classList.add('active');
+  document.getElementById('tabTracker').style.display = '';
+  document.getElementById('tabTracker').textContent = kids[idx].name ? '📋 ' + kids[idx].name : '📋 Tracker';
+  renderTracker();
+}
+
+// ── Overview ──────────────────────────────────────────────
+function renderOverview() {
+  const ranked = kids
+    .map((k, i) => ({ ...k, idx: i, done: k.days.filter(Boolean).length }))
+    .sort((a, b) => b.done - a.done);
+
+  const g = document.getElementById('ovGrid');
+  g.innerHTML = '';
+
+  ranked.forEach((k, rank) => {
+    const card = document.createElement('div');
+    card.className = 'kid-card' + (k.name ? '' : ' unset');
+    card.onclick = () => goTracker(k.idx);
+
+    if (!k.name) {
+      card.innerHTML = `<div class="unset-lbl">+ Add Hero ${k.idx + 1}</div>`;
+    } else {
+      const streak = calcStreak(k.days);
+      const rl = rank===0&&k.done>0?'🥇':rank===1&&k.done>0?'🥈':rank===2&&k.done>0?'🥉':'#'+(rank+1);
+      const rc = rank===0&&k.done>0?'gold':rank===1&&k.done>0?'silver':rank===2&&k.done>0?'bronze':'';
+      const dots = k.days.slice(0, 50).map(d =>
+        `<div class="dot" style="${d ? 'background:'+k.color : ''}"></div>`).join('');
+      card.innerHTML = `
+        <div class="color-bar" style="background:${k.color}"></div>
+        <div class="card-top">
+          <div class="avatar-sm" style="background:${k.color}22">${k.avatar}</div>
+          <div class="kid-info">
+            <div class="kid-name-lbl">${esc(k.name)}</div>
+            <div class="kid-sub-lbl">${k.done}/100 days · ${k.done*5} pushups</div>
+          </div>
+          <div class="rank-badge ${rc}">${rl}</div>
+        </div>
+        <div class="minibar-wrap">
+          <div class="minibar-fill" style="width:${k.done}%;background:${k.color}"></div>
+        </div>
+        <div class="card-chips">
+          <span class="chip">⚡ ${streak} streak</span>
+          <span class="chip">🔥 ${k.done*5} total</span>
+          <span class="chip">${k.done}%</span>
+        </div>
+        <div class="mini-dots">${dots}</div>`;
+    }
+    g.appendChild(card);
+  });
+}
+
+// ── Tracker ───────────────────────────────────────────────
+function renderTracker() {
+  const k = kids[activeIdx];
+  const av = document.getElementById('trAvatar');
+  av.textContent = k.avatar;
+  av.style.background = k.color + '22';
+  document.getElementById('trName').value = k.name;
+  document.getElementById('progFill').style.background =
+    `linear-gradient(90deg,${k.color},${k.color}bb)`;
+  updateStats();
+  buildDayGrid();
+}
+
+function buildDayGrid() {
+  const k = kids[activeIdx];
+  const g = document.getElementById('dayGrid');
+  g.innerHTML = '';
+  for (let i = 0; i < 100; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (k.days[i] ? ' done' : '');
+    if (k.days[i]) { btn.style.background = k.color; btn.style.borderColor = k.color; }
+    btn.innerHTML = `<span class="dnum">${i+1}</span><span class="demoji">${GEMOJIS[i%GEMOJIS.length]}</span>`;
+    btn.addEventListener('click', () => toggleDay(i, btn));
+    g.appendChild(btn);
+  }
+}
+
+function updateStats() {
+  const k = kids[activeIdx];
+  const done = k.days.filter(Boolean).length;
+  document.getElementById('stDays').textContent = done;
+  document.getElementById('stPush').textContent = done * 5;
+  document.getElementById('stStr').textContent = calcStreak(k.days);
+  document.getElementById('progFill').style.width = done + '%';
+}
+
+// ── Day toggle ────────────────────────────────────────────
+function toggleDay(i, btn) {
+  const k = kids[activeIdx];
+  k.days[i] = !k.days[i];
+  if (k.days[i]) {
+    btn.classList.add('done');
+    btn.style.background = k.color;
+    btn.style.borderColor = k.color;
+    btn.classList.add('popping');
+    btn.addEventListener('animationend', () => btn.classList.remove('popping'), { once: true });
+    spawnStars(btn);
+    const done = k.days.filter(Boolean).length;
+    if (MILESTONES[done]) showBanner(MILESTONES[done]);
+  } else {
+    btn.classList.remove('done');
+    btn.style.background = '';
+    btn.style.borderColor = '';
+  }
+  updateStats();
+  saveData();
+}
+
+// ── Name input — instant DOM, debounced save ──────────────
+function onNameInput(val) {
+  kids[activeIdx].name = val;
+  // Update tab label immediately
+  document.getElementById('tabTracker').textContent = val ? '📋 ' + val : '📋 Tracker';
+  // Debounced save
+  clearTimeout(nameDebounce);
+  nameDebounce = setTimeout(saveData, 500);
+}
+
+// ── Avatar picker ─────────────────────────────────────────
+function buildEmojiPicker() {
+  const ep = document.getElementById('epWrap');
+  AVLIST.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'ep-btn'; b.textContent = e;
+    b.onclick = () => {
+      kids[activeIdx].avatar = e;
+      document.getElementById('trAvatar').textContent = e;
+      document.getElementById('epWrap').style.display = 'none';
+      saveData();
+    };
+    ep.appendChild(b);
+  });
+}
+
+function toggleEmojiPicker(evt) {
+  evt.stopPropagation();
+  const ep = document.getElementById('epWrap');
+  if (ep.style.display !== 'none') { ep.style.display = 'none'; return; }
+  const r = evt.target.getBoundingClientRect();
+  ep.style.top  = (r.bottom + 8 + window.scrollY) + 'px';
+  ep.style.left = Math.min(r.left, window.innerWidth - 240) + 'px';
+  ep.style.display = 'flex';
+}
+document.addEventListener('click', () => {
+  document.getElementById('epWrap').style.display = 'none';
+});
+
+// ── Reset ─────────────────────────────────────────────────
+function doReset() {
+  const name = kids[activeIdx].name || 'Hero ' + (activeIdx + 1);
+  if (!confirm('Reset ' + name + "'s tracker to Day 1? 😮")) return;
+  kids[activeIdx].days = new Array(100).fill(false);
+  buildDayGrid();
+  updateStats();
+  hideBanner();
+  saveData();
+}
+
+// ── Banner ────────────────────────────────────────────────
+function showBanner(msg) {
+  const b = document.getElementById('banner');
+  document.getElementById('bannerText').textContent = msg;
+  b.classList.add('show');
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(hideBanner, 4000);
+}
+function hideBanner() {
+  document.getElementById('banner').classList.remove('show');
+}
+
+// ── Stars ─────────────────────────────────────────────────
+function spawnStars(btn) {
+  const r = btn.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  ['⭐','✨','💥'].forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'star'; el.textContent = s;
+    el.style.left = (cx + (i-1)*22) + 'px'; el.style.top = cy + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  });
+}
+
+// ── Helpers ───────────────────────────────────────────────
+function calcStreak(days) {
+  let streak = 0, s = 0;
+  for (let i = 0; i < 100; i++) { if (days[i]) { s++; streak = Math.max(streak, s); } else s = 0; }
+  return streak;
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+
+</body>
+</html>
